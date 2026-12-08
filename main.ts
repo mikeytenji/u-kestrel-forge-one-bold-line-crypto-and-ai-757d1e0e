@@ -31,6 +31,10 @@ function main(): void {
   const outPath: string = path.join(outDir, "entry.txt");
   const content: string = text + String.fromCharCode(10);
   fs.writeFileSync(outPath, content, "utf8");
+  const roundTrip: string = fs.readFileSync(outPath, "utf8");
+  if (roundTrip !== content) {
+    throw new Error("entry.txt round-trip verification failed");
+  }
   process.stdout.write(content);
 }
 
